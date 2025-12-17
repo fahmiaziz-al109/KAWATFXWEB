@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAWATFX.ID | ONE TEAM, ONE VISION, ONE PROFIT</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap');
+        :root { --brand-gold: #c5a059; --bg-dark: #0a0e14; }
+        .modal { display: none; position: fixed; z-index: 100; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.9); }
+        .modal-content { background-color: #161b22; margin: 5% auto; padding: 20px; border: 1px solid #c5a059; width: 90%; max-width: 800px; border-radius: 15px; position: relative; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: var(--bg-dark); color: #f0f0f0; overflow-x: hidden; }
+        .dropdown:hover .dropdown-menu { display: block; }
+        .slider-img { height: 500px; object-fit: cover; filter: brightness(0.3); }
+        .nav-link { position: relative; transition: all 0.3s; cursor: pointer; }
+        .nav-link:after { content: ''; position: absolute; width: 0; height: 2px; bottom: -4px; left: 0; background: var(--brand-gold); transition: 0.3s; }
+        .nav-link:hover:after { width: 100%; }
+        .page-section { display: none; animation: fadeIn 0.5s ease-in-out; }
+        .active-page { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .widget-container { height: 600px; width: 100%; border: 1px solid #1f2937; border-radius: 8px; overflow: hidden; }
+        .edu-card:hover { border-color: var(--brand-gold); background-color: #1c222a; transition: all 0.3s; }
+    </style>
+</head>
+<body>
+
+    <header class="w-full bg-black border-b border-gray-800 z-[60] relative">
+        <div class="tradingview-widget-container">
+            <div class="tradingview-widget-container__widget"></div>
+            <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+            { "symbols": [
+                {"proName": "OANDA:XAUUSD", "title": "GOLD"},
+                {"proName": "BITSTAMP:BTCUSD", "title": "BTC/USD"},
+                {"proName": "FX_IDC:USDJPY", "title": "USD/JPY"},
+                {"proName": "INDEX:IUXX", "title": "NASDAQ"}
+            ], "colorTheme": "dark", "isTransparent": true, "displayMode": "adaptive", "locale": "en" }
+            </script>
+        </div>
+    </header>
+
+    <nav class="sticky top-0 z-50 bg-[#0a0e14]/95 backdrop-blur-md border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex flex-col cursor-pointer" onclick="showPage('home-page')">
+                <span class="text-2xl font-bold tracking-tighter text-white">KAWAT<span class="text-[#c5a059]">FX</span>.ID</span>
+                <span class="text-[10px] uppercase tracking-[0.2em] text-gray-400">ONE TEAM, ONE VISION, ONE PROFIT</span>
+            </div>
+
+            <div class="hidden lg:flex space-x-8 items-center text-sm font-semibold uppercase tracking-wider">
+                <a onclick="showPage('home-page')" class="nav-link text-white">HOME</a>
+                
+        <div class="relative dropdown">
+    <button class="nav-link flex items-center gap-1">NEWS <i class="fas fa-chevron-down text-[10px]"></i></button>
+    <div class="dropdown-menu hidden absolute bg-[#161b22] border border-gray-700 mt-2 py-2 w-56 shadow-2xl">
+        <a onclick="showPage('news-global')" class="block px-4 py-2 hover:bg-[#c5a059] hover:text-black cursor-pointer italic uppercase font-bold text-sm">
+            <i class="fas fa-globe-americas mr-2"></i> GLOBAL ECONOMY
+        </a>
+        <a onclick="showPage('news-indo')" class="block px-4 py-2 hover:bg-[#c5a059] hover:text-black cursor-pointer italic uppercase font-bold text-sm">
+            <i class="fas fa-map-marker-alt mr-2"></i> INDONESIA ECONOMY
+        </a>
+    </div>
+</div>
+
+                <div class="relative dropdown">
+                    <button class="nav-link flex items-center gap-1 text-[#c5a059]">TERMINAL <i class="fas fa-chevron-down text-[10px]"></i></button>
+                    <div class="dropdown-menu hidden absolute bg-[#161b22] border border-gray-700 mt-2 py-2 w-56 shadow-2xl">
+                        <a onclick="showPage('terminal-chart')" class="block px-4 py-2 hover:bg-[#c5a059] hover:text-black cursor-pointer italic uppercase font-bold"><i class="fas fa-chart-line mr-2"></i> TERMINAL CHART</a>
+                        <a onclick="showPage('economic-calendar')" class="block px-4 py-2 hover:bg-[#c5a059] hover:text-black cursor-pointer italic uppercase font-bold"><i class="fas fa-calendar-alt mr-2"></i> ECONOMIC CALENDAR</a>
+                    </div>
+                </div>
+
+                <div class="relative dropdown">
+                    <button class="nav-link flex items-center gap-1">MARKET <i class="fas fa-chevron-down text-[10px]"></i></button>
+                    <div class="dropdown-menu hidden absolute bg-[#161b22] border border-gray-700 mt-2 py-2 w-56 shadow-2xl">
+                        <a onclick="showPage('market-forex')" class="block px-4 py-2 hover:bg-[#c5a059] hover:text-black cursor-pointer italic uppercase font-bold"><i class="fas fa-coins mr-2"></i> FOREX & CRYPTO</a>
+                        <a onclick="showPage('market-stocks')" class="block px-4 py-2 hover:bg-[#c5a059] hover:text-black cursor-pointer italic uppercase font-bold"><i class="fas fa-building mr-2"></i> ASIA & IDX STOCKS</a>
+                    </div>
+                </div>
+
+                <a onclick="showPage('analysis-page')" class="nav-link">ANALYSIS</a>
+
+                <div class="relative dropdown">
+                    <button class="nav-link flex items-center gap-1">EDUCATION <i class="fas fa-chevron-down text-[10px]"></i></button>
+                    <div class="dropdown-menu hidden absolute bg-[#161b22] border border-gray-700 mt-2 py-2 w-56 shadow-2xl">
+                        <a onclick="showPage('edu-dasar')" class="block px-4 py-2 hover:bg-[#c5a059] hover:text-black cursor-pointer text-xs font-bold uppercase">KELAS 1 MODUL DASAR</a>
+                        <a onclick="showPage('edu-pemula')" class="block px-4 py-2 hover:bg-[#c5a059] hover:text-black cursor-pointer text-xs font-bold uppercase">KELAS 2 MODUL PEMULA</a>
+                        <a onclick="showPage('edu-menengah')" class="block px-4 py-2 hover:bg-[#c5a059] hover:text-black cursor-pointer text-xs font-bold uppercase">KELAS 3 MODUL MENENGAH</a>
+                        <a onclick="showPage('edu-mahir')" class="block px-4 py-2 hover:bg-[#c5a059] hover:text-black cursor-pointer text-xs font-bold uppercase">KELAS 4 MODUL MAHIR</a>
+                    </div>
+                </div>
+
+
+                <a onclick="showPage('store-page')" class="nav-link text-yellow-500 font-bold"><i class="fas fa-shopping-cart mr-1"></i> STORE</a>
+                <a href="https://wa.me/62895402020023" class="bg-[#c5a059] text-black px-5 py-2 rounded font-bold hover:bg-white transition uppercase">JOIN GROUP</a>
+            </div>
+        </div>
+    </nav>
+
+    <main id="home-page" class="page-section active-page">
+        <section class="relative overflow-hidden h-[500px]">
+            <div id="slider" class="flex transition-transform duration-700 ease-in-out h-full">
+                <div class="min-w-full relative">
+                    <img src="https://images.unsplash.com/photo-1611974717484-46006509f29a?q=80&w=1600" class="slider-img w-full" alt="1">
+                    <div class="absolute inset-0 flex items-center justify-center text-center">
+                        <h2 class="text-5xl font-black italic text-white uppercase tracking-tighter">ELITE ANALYSIS</h2>
+                    </div>
+                </div>
+                <div class="min-w-full relative">
+                    <img src="https://images.unsplash.com/photo-1642388691919-408a264e667e?q=80&w=1600" class="slider-img w-full" alt="2">
+                    <div class="absolute inset-0 flex items-center justify-center text-center">
+                        <h2 class="text-5xl font-black italic text-white uppercase tracking-tighter">GLOBAL MARKET</h2>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="absolute bottom-0 w-full bg-black/80 backdrop-blur-md py-4 border-t border-[#c5a059]">
+                <div class="max-w-7xl mx-auto grid grid-cols-4 px-4 text-center">
+                    <div><p class="text-[10px] text-gray-400 uppercase">XAUUSD</p><p id="p1" class="font-bold text-[#c5a059]">2045.20</p></div>
+                    <div><p class="text-[10px] text-gray-400 uppercase">BTCUSD</p><p id="p2" class="font-bold text-white">67230.50</p></div>
+                    <div><p class="text-[10px] text-gray-400 uppercase">USDJPY</p><p id="p3" class="font-bold text-white">149.45</p></div>
+                    <div><p class="text-[10px] text-gray-400 uppercase">NASDAQ</p><p id="p4" class="font-bold text-red-500">18120.10</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="max-w-7xl mx-auto py-20 px-4">
+            <h2 class="text-3xl font-bold mb-12 border-l-4 border-[#c5a059] pl-4 uppercase">TRADING CURRICULUM</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div onclick="showPage('edu-dasar')" class="bg-[#161b22] p-6 rounded-xl border border-gray-800 cursor-pointer edu-card">
+                    <h3 class="text-[#c5a059] font-bold mb-4 italic uppercase">MODULE 1: BASIC</h3>
+                    <p class="text-sm text-gray-400">Introduction to markets, pips, and leverage.</p>
+                </div>
+                <div onclick="showPage('edu-pemula')" class="bg-[#161b22] p-6 rounded-xl border border-gray-800 cursor-pointer edu-card">
+                    <h3 class="text-[#c5a059] font-bold mb-4 italic uppercase">MODULE 2: TECHNICAL</h3>
+                    <p class="text-sm text-gray-400">SMC, Price Action, and Indicator Mastery.</p>
+                </div>
+                <div onclick="showPage('edu-menengah')" class="bg-[#161b22] p-6 rounded-xl border border-gray-800 cursor-pointer edu-card">
+                    <h3 class="text-[#c5a059] font-bold mb-4 italic uppercase">MODULE 3: FUNDAMENTAL</h3>
+                    <p class="text-sm text-gray-400">Central Bank policies and news trading.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+  <main id="news-global" class="page-section py-12">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="mb-10 border-b border-gray-800 pb-6">
+            <h2 class="text-4xl font-black text-white italic uppercase tracking-tighter">
+                <i class="fas fa-globe-americas text-[#c5a059] mr-3"></i>GLOBAL <span class="text-[#c5a059]">ECONOMY</span>
+            </h2>
+            <p class="text-gray-500 text-sm mt-2 uppercase tracking-widest font-semibold italic underline decoration-[#c5a059]">
+                Macro Economic Terminal & Publisher Insights
+            </p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <article class="bg-[#161b22] border border-gray-800 rounded-xl overflow-hidden hover:border-[#c5a059] transition-all group">
+                <div class="relative overflow-hidden h-48">
+                    <img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?q=80&w=800" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="FED">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0a0e14] to-transparent opacity-60"></div>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center gap-2 mb-3">
+                        <i class="fas fa-landmark text-[#c5a059] text-xs"></i>
+                        <span class="text-[10px] font-bold text-[#c5a059] uppercase tracking-tighter italic">Central Bank Update</span>
+                    </div>
+                    <h3 class="text-lg font-bold mb-4 italic uppercase leading-tight tracking-tight">FED Interest Rate Projection: Hawkish Shift Q3</h3>
+                    <div class="bg-black/40 p-4 rounded-lg border-l-2 border-[#c5a059] mb-4">
+                        <p class="text-gray-400 text-xs italic leading-relaxed">"The committee remains highly attentive to inflation risks. Rates may stay higher for longer than anticipated."</p>
+                    </div>
+                    <div class="flex justify-between items-center text-[10px] text-gray-500 font-bold uppercase italic tracking-widest">
+                        <span><i class="far fa-calendar-alt mr-1"></i> DEC 17, 2025</span>
+                        <span class="text-[#c5a059] cursor-pointer hover:underline">Full Analysis <i class="fas fa-external-link-alt ml-1"></i></span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="bg-[#161b22] border border-gray-800 rounded-xl overflow-hidden hover:border-[#c5a059] transition-all group">
+                <div class="relative overflow-hidden h-48">
+                    <img src="https://images.unsplash.com/photo-1611974717484-46006509f29a?q=80&w=800" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="Oil">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0a0e14] to-transparent opacity-60"></div>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center gap-2 mb-3">
+                        <i class="fas fa-fire text-red-500 text-xs"></i>
+                        <span class="text-[10px] font-bold text-red-500 uppercase tracking-tighter italic">Commodity Volatility</span>
+                    </div>
+                    <h3 class="text-lg font-bold mb-4 italic uppercase leading-tight tracking-tight">Crude Oil Spikes Amidst Middle East Tension</h3>
+                    <div class="bg-black/40 p-4 rounded-lg border-l-2 border-red-500 mb-4">
+                        <p class="text-gray-400 text-xs italic leading-relaxed">"Supply chain disruptions at the Suez canal could lead to an immediate 5% increase in Brent Crude prices."</p>
+                    </div>
+                    <div class="flex justify-between items-center text-[10px] text-gray-500 font-bold uppercase italic tracking-widest">
+                        <span><i class="far fa-calendar-alt mr-1"></i> DEC 16, 2025</span>
+                        <span class="text-[#c5a059] cursor-pointer hover:underline">Full Analysis <i class="fas fa-external-link-alt ml-1"></i></span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="bg-[#161b22] border border-gray-800 rounded-xl overflow-hidden hover:border-[#c5a059] transition-all group">
+                <div class="relative overflow-hidden h-48">
+                    <img src="https://images.unsplash.com/photo-1639762681485-074b7f938ba0?q=80&w=800" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="Crypto">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0a0e14] to-transparent opacity-60"></div>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center gap-2 mb-3">
+                        <i class="fab fa-bitcoin text-orange-500 text-xs"></i>
+                        <span class="text-[10px] font-bold text-orange-500 uppercase tracking-tighter italic">Digital Asset Flow</span>
+                    </div>
+                    <h3 class="text-lg font-bold mb-4 italic uppercase leading-tight tracking-tight">Bitcoin Institutional Inflow Reaches Record High</h3>
+                    <div class="bg-black/40 p-4 rounded-lg border-l-2 border-orange-500 mb-4">
+                        <p class="text-gray-400 text-xs italic leading-relaxed">"Spot ETF demand continues to outpace new supply, creating a liquidity crunch in major exchanges."</p>
+                    </div>
+                    <div class="flex justify-between items-center text-[10px] text-gray-500 font-bold uppercase italic tracking-widest">
+                        <span><i class="far fa-calendar-alt mr-1"></i> DEC 15, 2025</span>
+                        <span class="text-[#c5a059] cursor-pointer hover:underline">Full Analysis <i class="fas fa-external-link-alt ml-1"></i></span>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </div>
+</main>
+
+<main id="news-indo" class="page-section py-12">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="mb-10 border-b border-gray-800 pb-6">
+            <h2 class="text-4xl font-black text-white italic uppercase tracking-tighter">
+                <i class="fas fa-map-marker-alt text-[#c5a059] mr-3"></i>INDONESIA <span class="text-[#c5a059]">ECONOMY</span>
+            </h2>
+            <p class="text-gray-500 text-sm mt-2 uppercase tracking-widest font-semibold italic underline decoration-[#c5a059]">
+                IDX Capital Market & Domestic Macro Report
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="lg:col-span-2 bg-[#161b22] border border-gray-800 p-8 rounded-2xl relative group">
+                <div class="flex items-center gap-2 mb-6">
+                    <span class="bg-green-500/10 text-green-500 text-[10px] font-bold px-3 py-1 rounded border border-green-500/20 uppercase italic">Market Bullish</span>
+                    <span class="text-gray-500 text-[10px] font-bold uppercase italic italic tracking-widest">Reporting by KAWATFX Research</span>
+                </div>
+                <h3 class="text-3xl font-black italic uppercase text-white mb-6 leading-none tracking-tighter">IHSG Menembus Level Psikologis: Sektor Perbankan Memimpin Reli</h3>
+                <p class="text-gray-400 text-sm italic leading-relaxed mb-8 border-l-4 border-[#c5a059] pl-6">"Optimisme pasar domestik didorong oleh kuatnya laporan keuangan Q4 emiten perbankan besar dan stabilitas nilai tukar Rupiah terhadap USD di kisaran 15.500."</p>
+                <div class="grid grid-cols-3 gap-4 bg-black/50 p-6 rounded-xl border border-gray-800">
+                    <div class="text-center border-r border-gray-800"><p class="text-[10px] text-gray-500 uppercase font-bold italic mb-1">Foreign Inflow</p><p class="text-[#c5a059] font-black italic uppercase">IDR 1.2T</p></div>
+                    <div class="text-center border-r border-gray-800"><p class="text-[10px] text-gray-500 uppercase font-bold italic mb-1">IDX Composite</p><p class="text-white font-black italic uppercase">7.450.20</p></div>
+                    <div class="text-center"><p class="text-[10px] text-gray-500 uppercase font-bold italic mb-1">Rupiah/USD</p><p class="text-green-500 font-black italic uppercase">Rp15.545</p></div>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <div class="bg-[#161b22] p-5 rounded-xl border border-gray-800 hover:border-[#c5a059] transition-all cursor-pointer group">
+                    <h4 class="text-[10px] font-bold text-[#c5a059] uppercase italic mb-2"><i class="fas fa-industry mr-1"></i> Manufacturing</h4>
+                    <p class="text-sm font-bold text-white italic uppercase group-hover:text-[#c5a059]">Hilirisasi Nikel: Ekspansi Smelter Baru di Sulawesi</p>
+                </div>
+                <div class="bg-[#161b22] p-5 rounded-xl border border-gray-800 hover:border-[#c5a059] transition-all cursor-pointer group">
+                    <h4 class="text-[10px] font-bold text-[#c5a059] uppercase italic mb-2"><i class="fas fa-bolt mr-1"></i> Energy Policy</h4>
+                    <p class="text-sm font-bold text-white italic uppercase group-hover:text-[#c5a059]">Subsidi BBM 2025: Strategi Penghematan APBN</p>
+                </div>
+                <div class="bg-[#161b22] p-5 rounded-xl border border-gray-800 hover:border-[#c5a059] transition-all cursor-pointer group">
+                    <h4 class="text-[10px] font-bold text-[#c5a059] uppercase italic mb-2"><i class="fas fa-mobile-alt mr-1"></i> Digital Economy</h4>
+                    <p class="text-sm font-bold text-white italic uppercase group-hover:text-[#c5a059]">Pertumbuhan Fintech Indonesia Tertinggi di ASEAN</p>
+                </div>
+                <div class="bg-black border border-[#c5a059]/30 p-4 rounded-xl text-center">
+                    <p class="text-[9px] text-gray-500 uppercase font-bold italic mb-2 tracking-widest">Premium Weekly Report</p>
+                    <button class="bg-[#c5a059] text-black text-[10px] font-black italic px-4 py-2 rounded uppercase w-full">Download PDF</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+    <main id="analysis-page" class="page-section py-12">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="mb-10 border-b border-gray-800 pb-6">
+                <h2 class="text-4xl font-black text-white italic uppercase tracking-tighter">MARKET <span class="text-[#c5a059]">ANALYSIS</span></h2>
+                <p class="text-gray-500 text-sm mt-2 uppercase tracking-widest font-semibold italic">Real-time market mapping & publisher insights</p>
+            </div>
+            <div class="grid grid-cols-1 gap-12">
+                <article class="bg-[#161b22] rounded-2xl overflow-hidden border border-gray-800 flex flex-col lg:flex-row shadow-2xl">
+                    <div class="lg:w-2/3 relative group cursor-pointer" onclick="window.open('https://images.unsplash.com/photo-1611974717484-46006509f29a?q=80&w=1200', '_blank')">
+                        <img src="https://images.unsplash.com/photo-1611974717484-46006509f29a?q=80&w=1200" class="w-full h-full object-cover border-r border-gray-800 transition duration-500 group-hover:scale-[1.02]" alt="Mapping">
+                        <div class="absolute top-4 left-4 bg-black/80 backdrop-blur-md px-3 py-1 rounded text-[10px] font-bold text-[#c5a059] border border-[#c5a059]/50 uppercase tracking-widest">XAUUSD / GOLD</div>
+                    </div>
+                    <div class="lg:w-1/3 p-8 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-2 mb-4">
+                                <span class="bg-green-500/10 text-green-500 text-[10px] font-bold px-2 py-0.5 rounded border border-green-500/20 uppercase tracking-tighter">Bullish Setup</span>
+                                <span class="text-gray-500 text-[10px]">DEC 16, 2025</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-4 uppercase">Gold Rejection at Demand H4</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed mb-6 italic">"Price rejected strongly at 2030 level. Look for confirmation."</p>
+                            <div class="space-y-2 border-t border-gray-800 pt-4 bg-black/40 p-4 rounded-lg">
+                                <div class="flex justify-between text-xs font-mono"><span class="text-gray-500 uppercase font-bold">Entry:</span> <span class="text-white">2035.50</span></div>
+                                <div class="flex justify-between text-xs font-mono"><span class="text-gray-500 uppercase font-bold">Stop Loss:</span> <span class="text-red-500">2028.00</span></div>
+                                <div class="flex justify-between text-xs font-mono"><span class="text-gray-500 uppercase font-bold">Take Profit:</span> <span class="text-green-500">2065.00</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <main id="edu-dasar" class="page-section py-12">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-3xl font-black text-white italic uppercase border-b border-gray-800 pb-4 mb-8">MODUL <span class="text-[#c5a059]">DASAR</span></h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-[#161b22] p-8 rounded-2xl border border-gray-800">
+                    <h3 class="text-xl font-bold text-[#c5a059] mb-4 uppercase">Apa itu Forex?</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed italic">Materi pengenalan dasar tentang pasar mata uang global.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <main id="edu-pemula" class="page-section py-12">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-3xl font-black text-white italic uppercase border-b border-gray-800 pb-4 mb-8">MODUL <span class="text-[#c5a059]">PEMULA</span></h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-[#161b22] p-8 rounded-2xl border border-gray-800">
+                    <h3 class="text-xl font-bold text-[#c5a059] mb-4 uppercase">Candlestick Pattern</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed italic">Belajar membaca pergerakan harga melalui bentuk lilin.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <main id="edu-menengah" class="page-section py-12">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-3xl font-black text-white italic uppercase border-b border-gray-800 pb-4 mb-8">MODUL <span class="text-[#c5a059]">MENENGAH</span></h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-[#161b22] p-8 rounded-2xl border border-gray-800">
+                    <h3 class="text-xl font-bold text-[#c5a059] mb-4 uppercase">Market Structure</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed italic">Memahami alur tren Market: Higher High & Lower Low.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <main id="edu-mahir" class="page-section py-12">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-3xl font-black text-white italic uppercase border-b border-gray-800 pb-4 mb-8">MODUL <span class="text-[#c5a059]">MAHIR</span></h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-[#161b22] p-8 rounded-2xl border border-gray-800">
+                    <h3 class="text-xl font-bold text-[#c5a059] mb-4 uppercase">Institutional Trading (SMC)</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed italic">Materi bagi yang sudah memahami teknikal dasar dan menengah.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    
+    <main id="terminal-chart" class="page-section py-10">
+
+        <div class="max-w-7xl mx-auto px-4">
+
+            <div class="flex justify-between items-end mb-6">
+
+                <div>
+
+                    <h2 class="text-3xl font-black text-white italic underline decoration-[#c5a059] uppercase">ADVANCED TERMINAL</h2>
+
+                    <p class="text-gray-500 text-xs mt-1 uppercase tracking-widest">Full Mapping Tools & Global Market Access</p>
+
+                </div>
+
+                <div class="hidden md:block text-right">
+
+                    <span class="text-[10px] bg-green-500/20 text-green-500 px-2 py-1 rounded border border-green-500/30">SERVER LIVE</span>
+
+                </div>
+            </div>
+
+            
+
+            <div class="widget-container">
+
+                <div id="tradingview_advanced" style="height:100%;width:100%"></div>
+
+                <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+
+                <script type="text/javascript">
+
+                new TradingView.widget({
+
+                    "autosize": true,
+
+                    "symbol": "OANDA:XAUUSD",
+
+                    "interval": "H1",
+
+                    "timezone": "Asia/Jakarta",
+
+                    "theme": "dark",
+
+                    "style": "1",
+
+                    "locale": "en",
+
+                    "toolbar_bg": "#131722",
+
+                    "enable_publishing": false,
+
+                    "hide_side_toolbar": false, // Menampilkan toolbar untuk MAPPING/MENGGAMBAR
+
+                    "allow_symbol_change": true, // Fitur SEARCH MARKET
+
+                    "watchlist": [ // Fitur WATCHLIST
+
+                        "OANDA:XAUUSD",
+
+                        "FX:EURUSD",
+
+                        "FX:GBPUSD",
+
+                        "FX:USDJPY",
+
+                        "BINANCE:BTCUSDT",
+
+                        "BINANCE:ETHUSDT",
+
+                        "IDX:COMPOSITE",
+
+                        "AMEX:SPY"
+
+                    ],
+
+                    "details": true,
+
+                    "hotlist": true,
+
+                    "calendar": true,
+
+                    "show_popup_button": true,
+
+                    "popup_width": "1000",
+
+                    "popup_height": "650",
+
+                    "container_id": "tradingview_advanced"
+
+                });
+
+                </script>
+
+            </div>
+
+            <p class="text-gray-600 text-[10px] mt-4 italic text-center uppercase tracking-widest">Gunakan toolbar di sisi kiri untuk menggambar analisa (Mapping) Anda.</p>
+
+        </div>
+
+    </main>
+
+    <main id="economic-calendar" class="page-section py-10">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-3xl font-black text-white italic underline decoration-[#c5a059] mb-6 uppercase">ECONOMIC CALENDAR</h2>
+            <div class="bg-[#161b22] p-2 rounded-lg border border-gray-800 h-[800px]">
+                <iframe src="https://sslecal2.investing.com?importance=2,3&timeZone=55&lang=1" width="100%" height="100%" frameborder="0"></iframe>
+            </div>
+        </div>
+    </main>
+
+    <main id="market-forex" class="page-section py-10">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-3xl font-black text-white italic underline decoration-[#c5a059] mb-6 uppercase">FOREX & CRYPTO MARKET</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 bg-[#161b22] p-4 rounded-xl border border-gray-800 h-[650px]">
+                    <div class="tradingview-widget-container" style="height:100%;width:100%">
+                        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js" async>
+                        { "colorTheme": "dark", "showChart": true, "locale": "en", "width": "100%", "height": "100%", "isTransparent": true,
+                          "tabs": [
+                            { "title": "FOREX", "symbols": [{ "s": "FX:EURUSD" }, { "s": "FX:GBPUSD" }, { "s": "FX:USDJPY" }] },
+                            { "title": "CRYPTO", "symbols": [{ "s": "BINANCE:BTCUSDT" }, { "s": "BINANCE:ETHUSDT" }] }
+                          ]
+                        }
+                        </script>
+                    </div>
+                </div>
+                <div class="bg-[#161b22] p-4 rounded-xl border border-gray-800 h-[650px]">
+                    <h3 class="text-[#c5a059] font-bold mb-4 uppercase text-xs italic text-center">TOP PERFORMANCE</h3>
+                    <div class="tradingview-widget-container" style="height:calc(100% - 40px);width:100%">
+                        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-hotlists.js" async>
+                        { "colorTheme": "dark", "width": "100%", "height": "100%", "locale": "en", "isTransparent": true }
+                        </script>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <main id="market-stocks" class="page-section py-10">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-3xl font-black text-white italic underline decoration-[#c5a059] mb-6 uppercase">ASIA & INDONESIA STOCKS</h2>
+            <div class="bg-[#161b22] p-6 rounded-xl border border-gray-800 h-[750px]">
+                <div class="tradingview-widget-container" style="height:100%;width:100%">
+                    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js" async>
+                    { "width": "100%", "height": "100%", "colorTheme": "dark", "isTransparent": true,
+                      "symbolsGroups": [
+                        { "name": "INDONESIA (IDX)", "symbols": [{ "s": "IDX:COMPOSITE" }, { "s": "IDX:BBCA" }, { "s": "IDX:BBRI" }] },
+                        { "name": "ASIA PACIFIC", "symbols": [{ "s": "TVC:NI225" }, { "s": "HSI:HSI" }] }
+                      ]
+                    }
+                    </script>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <main id="store-page" class="page-section py-16">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-black uppercase tracking-tighter">KAWATFX <span class="text-[#c5a059]">OFFICIAL STORE</span></h2>
+            <p class="text-gray-500 text-sm mt-2 uppercase tracking-widest italic">Premium Trading Gear & Educational Tools</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="bg-[#161b22] border border-gray-800 rounded-2xl overflow-hidden hover:border-[#c5a059] transition group">
+                <div class="h-64 overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=800" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" alt="T-Shirt">
+                    <div class="absolute top-4 right-4 bg-[#c5a059] text-black text-[10px] font-bold px-2 py-1 rounded">BEST SELLER</div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-lg font-bold text-white uppercase mb-2">Exclusive Trader T-Shirt</h3>
+                    <p class="text-[#c5a059] font-bold mb-4 text-xl">Rp 175.000</p>
+                    <button onclick="openProduct('T-Shirt Trader Elite', 'Rp 175.000', 'Bahan Cotton Combed 30s premium dengan sablon High Density. Nyaman dipakai saat memantau chart seharian.', 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=800')" 
+                            class="w-full bg-white text-black py-3 rounded font-bold uppercase text-xs hover:bg-[#c5a059] transition">
+                        View Detail
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-[#161b22] border border-gray-800 rounded-2xl overflow-hidden hover:border-[#c5a059] transition group">
+                <div class="h-64 overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1531280758014-114a2a63bb70?q=80&w=800" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" alt="Hoodie">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-lg font-bold text-white uppercase mb-2">Bullish Momentum Hoodie</h3>
+                    <p class="text-[#c5a059] font-bold mb-4 text-xl">Rp 350.000</p>
+                    <button onclick="openProduct('Bullish Momentum Hoodie', 'Rp 350.000', 'Hoodie tebal berkualitas tinggi dengan bordir logo KAWATFX. Cocok untuk para swing trader.', 'https://images.unsplash.com/photo-1531280758014-114a2a63bb70?q=80&w=800')" 
+                            class="w-full bg-white text-black py-3 rounded font-bold uppercase text-xs hover:bg-[#c5a059] transition">
+                        View Detail
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-[#161b22] border border-gray-800 rounded-2xl overflow-hidden hover:border-[#c5a059] transition group">
+                <div class="h-64 overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?q=80&w=800" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" alt="E-Book">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-lg font-bold text-white uppercase mb-2">SMC Mastery E-Book</h3>
+                    <p class="text-[#c5a059] font-bold mb-4 text-xl">Rp 250.000</p>
+                    <button onclick="openProduct('SMC Mastery E-Book', 'Rp 250.000', 'Panduan lengkap Smart Money Concept dari dasar hingga mahir dalam format PDF interaktif.', 'https://images.unsplash.com/photo-1544816155-12df9643f363?q=80&w=800')" 
+                            class="w-full bg-white text-black py-3 rounded font-bold uppercase text-xs hover:bg-[#c5a059] transition">
+                        View Detail
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="productModal" class="modal">
+        <div class="modal-content animate-fadeIn">
+            <span onclick="closeProduct()" class="absolute top-4 right-6 text-3xl text-gray-400 hover:text-white cursor-pointer">&times;</span>
+            <div class="flex flex-col md:flex-row gap-8 mt-4">
+                <div class="md:w-1/2">
+                    <img id="modalImg" src="" class="w-full rounded-lg border border-gray-700 shadow-xl" alt="Product">
+                </div>
+                <div class="md:w-1/2 flex flex-col justify-center">
+                    <h2 id="modalTitle" class="text-3xl font-black text-white uppercase mb-2 tracking-tighter"></h2>
+                    <p id="modalPrice" class="text-2xl text-[#c5a059] font-bold mb-6"></p>
+                    <p id="modalDesc" class="text-gray-400 leading-relaxed mb-8 italic"></p>
+                    <div class="space-y-4">
+                        <button id="buyWA" class="w-full bg-[#25D366] text-black py-4 rounded-lg font-black uppercase flex items-center justify-center gap-3 hover:bg-white transition">
+                            <i class="fab fa-whatsapp text-xl"></i> BELI SEKARANG (WHATSAPP)
+                        </button>
+                        <p class="text-[10px] text-gray-600 text-center uppercase tracking-widest">Klik tombol di atas untuk konfirmasi pesanan via WhatsApp Admin</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<main id="privacy-page" class="page-section py-16">
+        <div class="max-w-4xl mx-auto px-4">
+            <h2 class="text-4xl font-black text-white italic uppercase border-b-2 border-[#c5a059] pb-4 mb-10">PRIVACY <span class="text-[#c5a059]">POLICY</span></h2>
+            
+            <div class="space-y-8 text-gray-400 text-sm leading-relaxed tracking-wide">
+                <section>
+                    <h3 class="text-white font-bold mb-3 uppercase tracking-widest text-lg">1. Pendahuluan</h3>
+                    <p>Selamat datang di KAWATFX.ID. Kami sangat menghargai privasi Anda dan berkomitmen untuk melindungi data pribadi Anda. Kebijakan Privasi ini menjelaskan bagaimana kami mengumpulkan, menggunakan, dan menjaga informasi Anda saat Anda menggunakan layanan edukasi dan terminal trading kami.</p>
+                </section>
+
+                <section>
+                    <h3 class="text-white font-bold mb-3 uppercase tracking-widest text-lg">2. Informasi yang Kami Kumpulkan</h3>
+                    <p>Kami dapat mengumpulkan informasi identitas pribadi (seperti nama, alamat email, dan nomor telepon) ketika Anda mendaftar untuk grup komunitas, membeli produk di Store, atau menghubungi layanan pelanggan kami melalui WhatsApp.</p>
+                </section>
+
+                <section>
+                    <h3 class="text-white font-bold mb-3 uppercase tracking-widest text-lg">3. Penggunaan Informasi</h3>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li>Memberikan akses ke modul edukasi (Kelas 1 - 4).</li>
+                        <li>Mengirimkan update analisis market harian melalui grup komunitas.</li>
+                        <li>Memproses transaksi pembelian merchandise di KAWATFX Store.</li>
+                        <li>Meningkatkan pengalaman pengguna pada fitur Terminal Chart kami.</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h3 class="text-white font-bold mb-3 uppercase tracking-widest text-lg">4. Keamanan Data</h3>
+                    <p>Kami menerapkan standar keamanan teknis untuk melindungi data Anda dari akses yang tidak sah. Namun, perlu diingat bahwa tidak ada metode transmisi data melalui internet yang 100% aman.</p>
+                </section>
+
+                <section>
+                    <h3 class="text-white font-bold mb-3 uppercase tracking-widest text-lg">5. Layanan Pihak Ketiga</h3>
+                    <p>Situs kami menggunakan widget dari <strong>TradingView</strong> dan <strong>Investing.com</strong>. Penggunaan data oleh pihak ketiga ini tunduk pada kebijakan privasi mereka masing-masing. Kami tidak bertanggung jawab atas konten atau praktik privasi situs pihak ketiga tersebut.</p>
+                </section>
+
+                <section>
+                    <h3 class="text-white font-bold mb-3 uppercase tracking-widest text-lg">6. Disclaimer Risiko</h3>
+                    <p class="italic border-l-2 border-red-500 pl-4">Trading instrumen finansial melibatkan risiko tinggi. KAWATFX.ID hanya menyediakan konten edukasi dan analisis. Kami tidak bertanggung jawab atas kerugian finansial yang timbul dari keputusan trading pribadi Anda.</p>
+                </section>
+
+                <div class="pt-10">
+                    <button onclick="showPage('home-page')" class="bg-gray-800 hover:bg-[#c5a059] text-white hover:text-black px-6 py-2 rounded transition font-bold uppercase text-xs">Kembali ke Beranda</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <main id="tos-page" class="page-section py-16">
+        <div class="max-w-4xl mx-auto px-4">
+            <h2 class="text-4xl font-black text-white italic uppercase border-b-2 border-[#c5a059] pb-4 mb-10">TERMS OF <span class="text-[#c5a059]">SERVICE</span></h2>
+            
+            <div class="space-y-8 text-gray-400 text-sm leading-relaxed tracking-wide">
+                <section>
+                    <h3 class="text-white font-bold mb-3 uppercase tracking-widest text-lg">1. Penerimaan Ketentuan</h3>
+                    <p>Dengan mengakses dan menggunakan KAWATFX.ID, Anda menyatakan bahwa Anda telah membaca, memahami, dan setuju untuk terikat oleh Syarat dan Ketentuan ini. Jika Anda tidak setuju, mohon untuk tidak menggunakan layanan kami.</p>
+                </section>
+
+                <section>
+                    <h3 class="text-white font-bold mb-3 uppercase tracking-widest text-lg">2. Layanan Edukasi & Bukan Nasihat Keuangan</h3>
+                    <div class="bg-red-950/20 border border-red-900/50 p-4 rounded-lg">
+                        <p class="text-red-200 font-semibold mb-2 uppercase text-xs">Peringatan Penting:</p>
+                        <p>Semua konten yang tersedia di KAWATFX.ID, termasuk modul edukasi, analisis market, mapping chart, dan diskusi di grup komunitas, bersifat <strong>EDUKASI SAJA</strong>. Kami tidak memberikan nasihat investasi atau instruksi beli/jual yang bersifat mutlak.</p>
+                    </div>
+                </section>
+
+                <section>
+                    <h3 class="text-white font-bold mb-3 uppercase tracking-widest text-lg">3. Risiko Perdagangan</h3>
+                    <p>Trading Forex, Crypto, dan Saham memiliki risiko tinggi terhadap modal Anda. Anda mengakui bahwa pergerakan pasar tidak dapat diprediksi secara pasti. Kerugian yang terjadi akibat keputusan trading yang Anda ambil berdasarkan informasi dari situs ini adalah tanggung jawab Anda sepenuhnya.</p>
+                </section>
+
+                <section>
+                    <h3 class="text-white font-bold mb-3 uppercase tracking-widest text-lg">4. Hak Kekayaan Intelektual</h3>
+                    <p>Seluruh materi edukasi (Modul 1-4), logo, dan desain situs adalah milik KAWATFX.ID. Anda dilarang keras menyebarluaskan, memperjualbelikan, atau menggandakan konten kami tanpa izin tertulis dari pemilik KAWATFX.</p>
+                </section>
+
+                <section>
+                    <h3 class="text-white font-bold mb-3 uppercase tracking-widest text-lg">5. Penggunaan Terminal Chart</h3>
+                    <p>Fungsi Terminal Chart disediakan oleh pihak ketiga (TradingView). Kami tidak bertanggung jawab atas kesalahan teknis, keterlambatan data, atau malfungsi pada widget tersebut yang dapat memengaruhi analisis Anda.</p>
+                </section>
+
+                <section>
+                    <h3 class="text-white font-bold mb-3 uppercase tracking-widest text-lg">6. Kebijakan Komunitas (Join Group)</h3>
+                    <p>Pengguna yang bergabung dalam grup komunitas wajib menjaga etika. Kami berhak mengeluarkan anggota yang melakukan spam, penipuan, atau promosi layanan lain tanpa izin di dalam ekosistem KAWATFX.</p>
+                </section>
+
+                <section>
+                    <h3 class="text-white font-bold mb-3 uppercase tracking-widest text-lg">7. Perubahan Ketentuan</h3>
+                    <p>KAWATFX.ID berhak mengubah Syarat dan Ketentuan ini sewaktu-waktu tanpa pemberitahuan sebelumnya untuk menyesuaikan dengan regulasi pasar finansial yang berlaku.</p>
+                </section>
+
+                <div class="pt-10 flex gap-4">
+                    <button onclick="showPage('home-page')" class="bg-[#c5a059] text-black px-6 py-2 rounded transition font-bold uppercase text-xs hover:bg-white">Saya Setuju</button>
+                    <button onclick="showPage('home-page')" class="border border-gray-700 text-gray-400 px-6 py-2 rounded transition font-bold uppercase text-xs hover:text-white">Kembali</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+<footer class="bg-black pt-20 pb-10 border-t border-gray-900">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+                
+                <div class="col-span-1 md:col-span-1">
+                    <div class="flex flex-col mb-6">
+                        <span class="text-2xl font-bold tracking-tighter text-white">KAWAT<span class="text-[#c5a059]">FX</span>.ID</span>
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-gray-400">One Team, One Vision, One Profit</span>
+                    </div>
+                    <div class="text-gray-500 text-xs leading-relaxed uppercase tracking-wider">
+                        <h4 class="text-white font-bold mb-2">HEADQUARTERS</h4>
+                        <p>Kp. Babakansitu Desa Sukaluyu</p>
+                        <p>RT.013 RW.002 Kec.Mangunreja</p>
+                        <p>Kab.Tasikmalaya, Jawa Barat 46462</p>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-6 text-xs uppercase tracking-widest">Navigation</h4>
+                    <ul class="text-gray-500 text-xs space-y-4 uppercase tracking-wider">
+                        <li><a onclick="showPage('home-page')" class="hover:text-[#c5a059] cursor-pointer transition">Home</a></li>
+                        <li><a onclick="showPage('analysis-page')" class="hover:text-[#c5a059] cursor-pointer transition">Market Analysis</a></li>
+                        <li><a onclick="showPage('terminal-chart')" class="hover:text-[#c5a059] cursor-pointer transition">Trading Terminal</a></li>
+                        <li><a onclick="showPage('store-page')" class="hover:text-[#c5a059] cursor-pointer transition">Official Store</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-6 text-xs uppercase tracking-widest">Support</h4>
+                    <ul class="text-gray-500 text-xs space-y-4 uppercase tracking-wider">
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-envelope text-[#c5a059]"></i> Email :kawatf@gmail.com
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fab fa-whatsapp text-[#c5a059]"></i> +62 895 4020 20023
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-clock text-[#c5a059]"></i> Mon - Fri / 09:00 - 17:00
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-6 text-xs uppercase tracking-widest">Connect With Us</h4>
+                    <div class="flex space-x-5">
+                        <a href="https://www.instagram.com/kawatfx?igsh=MWcwMXUxeW5kbXJjaQ==" class="w-10 h-10 rounded-full border border-gray-800 flex items-center justify-center text-gray-400 hover:border-[#c5a059] hover:text-[#c5a059] transition-all">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full border border-gray-800 flex items-center justify-center text-gray-400 hover:border-[#c5a059] hover:text-[#c5a059] transition-all">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="https://www.tiktok.com/@fahmi_az05?_r=1&_t=ZS-92H5EttHRN2" class="w-10 h-10 rounded-full border border-gray-800 flex items-center justify-center text-gray-400 hover:border-[#c5a059] hover:text-[#c5a059] transition-all">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full border border-gray-800 flex items-center justify-center text-gray-400 hover:border-[#c5a059] hover:text-[#c5a059] transition-all">
+                            <i class="fab fa-telegram-plane"></i>
+                        </a>
+                    </div>
+                    <p class="mt-6 text-[10px] text-gray-600 italic leading-relaxed">
+                        Risk Warning: Trading foreign exchange on margin carries a high level of risk.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="pt-8 border-t border-gray-900 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-600 text-[10px] tracking-[0.3em] uppercase">
+                    © 2025 KAWATFX TEAM COPYRIGHT | ALL RIGHTS RESERVED
+                </p>
+                <div class="flex space-x-6 text-[9px] text-gray-600 uppercase tracking-widest">
+                    <a onclick="showPage('privacy-page')" class="hover:text-white cursor-pointer">Privacy Policy</a>
+                    <a onclick="showPage('tos-page')" class="hover:text-white cursor-pointer">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function showPage(pageId) {
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active-page');
+            });
+            const target = document.getElementById(pageId);
+            if(target) target.classList.add('active-page');
+            window.scrollTo(0,0);
+        }
+        // Fungsi Membuka Detail Produk
+function openProduct(name, price, desc, img) {
+    document.getElementById('modalTitle').innerText = name;
+    document.getElementById('modalPrice').innerText = price;
+    document.getElementById('modalDesc').innerText = desc;
+    document.getElementById('modalImg').src = img;
+    
+    // Set link WhatsApp dinamis
+    const waNumber = "62895402020023";
+    const text = encodeURIComponent(`Halo Admin KAWATFX, saya ingin memesan produk:\n\nNama: ${name}\nHarga: ${price}\n\nMohon informasi ketersediaan stok.`);
+    document.getElementById('buyWA').onclick = function() {
+        window.open(`https://wa.me/${waNumber}?text=${text}`, '_blank');
+    };
+
+    document.getElementById('productModal').style.display = "block";
+}
+
+// Fungsi Menutup Modal
+function closeProduct() {
+    document.getElementById('productModal').style.display = "none";
+}
+
+// Tutup modal jika user klik di luar kotak putih
+window.onclick = function(event) {
+    const modal = document.getElementById('productModal');
+    if (event.target == modal) {
+        modal.style.display = "none";
+    }
+}
+        setInterval(() => {
+            const p1 = document.getElementById('p1');
+            if(p1) p1.innerText = (2040 + Math.random()*10).toFixed(2);
+        }, 2000);
+
+        let sIdx = 0;
+        setInterval(() => {
+            const slider = document.getElementById('slider');
+            if(slider) {
+                sIdx = (sIdx + 1) % 2; 
+                slider.style.transform = `translateX(-${sIdx * 100}%)`;
+            }
+        }, 5000);
+    </script>
+</body>
+</html>
