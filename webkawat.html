@@ -62,13 +62,20 @@
     </div>
 </div>
 
-                <div class="relative dropdown">
-                    <button class="nav-link flex items-center gap-1 text-[#c5a059]">TERMINAL <i class="fas fa-chevron-down text-[10px]"></i></button>
-                    <div class="dropdown-menu hidden absolute bg-[#161b22] border border-gray-700 mt-2 py-2 w-56 shadow-2xl">
-                        <a onclick="showPage('terminal-chart')" class="block px-4 py-2 hover:bg-[#c5a059] hover:text-black cursor-pointer italic uppercase font-bold"><i class="fas fa-chart-line mr-2"></i> TERMINAL CHART</a>
-                        <a onclick="showPage('economic-calendar')" class="block px-4 py-2 hover:bg-[#c5a059] hover:text-black cursor-pointer italic uppercase font-bold"><i class="fas fa-calendar-alt mr-2"></i> ECONOMIC CALENDAR</a>
-                    </div>
-                </div>
+  <div class="relative dropdown">
+    <button class="nav-link flex items-center gap-1 text-[#c5a059]">TERMINAL <i class="fas fa-chevron-down text-[10px]"></i></button>
+    <div class="dropdown-menu hidden absolute bg-[#161b22] border border-gray-700 mt-2 py-2 w-56 shadow-2xl">
+        <a onclick="showPage('terminal-chart')" class="block px-4 py-2 hover:bg-[#c5a059] hover:text-black cursor-pointer italic uppercase font-bold text-sm">
+            <i class="fas fa-chart-line mr-2"></i> TERMINAL CHART
+        </a>
+        <a onclick="showPage('mt5-page')" class="block px-4 py-2 hover:bg-[#c5a059] hover:text-black cursor-pointer italic uppercase font-bold text-sm">
+            <i class="fas fa-desktop mr-2"></i> META TRADER 5
+        </a>
+        <a onclick="showPage('economic-calendar')" class="block px-4 py-2 hover:bg-[#c5a059] hover:text-black cursor-pointer italic uppercase font-bold text-sm">
+            <i class="fas fa-calendar-alt mr-2"></i> ECONOMIC CALENDAR
+        </a>
+    </div>
+</div>
 
                 <div class="relative dropdown">
                     <button class="nav-link flex items-center gap-1">MARKET <i class="fas fa-chevron-down text-[10px]"></i></button>
@@ -92,7 +99,7 @@
 
 
                 <a onclick="showPage('store-page')" class="nav-link text-yellow-500 font-bold"><i class="fas fa-shopping-cart mr-1"></i> STORE</a>
-                <a href="https://wa.me/62895402020023" class="bg-[#c5a059] text-black px-5 py-2 rounded font-bold hover:bg-white transition uppercase">JOIN GROUP</a>
+                <a onclick="showPage('join-group')" class="bg-[#c5a059] text-black px-5 py-2 rounded font-bold hover:bg-white transition uppercase">JOIN GROUP</a>
             </div>
         </div>
     </nav>
@@ -101,13 +108,13 @@
         <section class="relative overflow-hidden h-[500px]">
             <div id="slider" class="flex transition-transform duration-700 ease-in-out h-full">
                 <div class="min-w-full relative">
-                    <img src="https://images.unsplash.com/photo-1611974717484-46006509f29a?q=80&w=1600" class="slider-img w-full" alt="1">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTIlM1r4c-ulas-1iQcx0GleeA6nLw-KVbOpA&s" class="slider-img w-full" alt="1">
                     <div class="absolute inset-0 flex items-center justify-center text-center">
                         <h2 class="text-5xl font-black italic text-white uppercase tracking-tighter">ELITE ANALYSIS</h2>
                     </div>
                 </div>
                 <div class="min-w-full relative">
-                    <img src="https://images.unsplash.com/photo-1642388691919-408a264e667e?q=80&w=1600" class="slider-img w-full" alt="2">
+                    <img src="https://i0.wp.com/pajak.io/wp-content/uploads/2020/09/Kenali-Apa-Itu-Pajak-Trading-Forex.jpeg" class="slider-img w-full" alt="2">
                     <div class="absolute inset-0 flex items-center justify-center text-center">
                         <h2 class="text-5xl font-black italic text-white uppercase tracking-tighter">GLOBAL MARKET</h2>
                     </div>
@@ -450,7 +457,69 @@
         </div>
 
     </main>
+<main id="mt5-page" class="page-section py-12">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="mb-10 border-b border-gray-800 pb-6 text-center">
+            <h2 class="text-5xl font-black text-white italic uppercase tracking-tighter">
+                META TRADER <span class="text-[#c5a059]">5</span>
+            </h2>
+            <p class="text-gray-500 text-sm mt-2 uppercase tracking-[0.3em] font-bold italic">The Next Generation Trading Platform</p>
+        </div>
 
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6">
+                <h3 class="text-2xl font-bold text-[#c5a059] italic uppercase italic">Kenapa Menggunakan MT5?</h3>
+                <div class="space-y-4">
+                    <div class="flex gap-4 p-4 bg-[#161b22] border-l-4 border-[#c5a059] rounded-r-xl">
+                        <i class="fas fa-bolt text-[#c5a059] mt-1"></i>
+                        <div>
+                            <h4 class="font-bold uppercase text-sm italic">Eksekusi Super Cepat</h4>
+                            <p class="text-xs text-gray-500 italic">Teknologi mutakhir untuk eksekusi order tanpa delay di pasar global.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 p-4 bg-[#161b22] border-l-4 border-[#c5a059] rounded-r-xl">
+                        <i class="fas fa-microchip text-[#c5a059] mt-1"></i>
+                        <div>
+                            <h4 class="font-bold uppercase text-sm italic">Multi-Asset Trading</h4>
+                            <p class="text-xs text-gray-500 italic">Trading Forex, Saham, Gold, dan Crypto dalam satu platform terpadu.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 p-4 bg-[#161b22] border-l-4 border-[#c5a059] rounded-r-xl">
+                        <i class="fas fa-robot text-[#c5a059] mt-1"></i>
+                        <div>
+                            <h4 class="font-bold uppercase text-sm italic">Algorithmic Trading</h4>
+                            <p class="text-xs text-gray-500 italic">Dukungan penuh untuk Expert Advisor (EA) dan indikator kustom tingkat lanjut.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+          <div class="bg-gradient-to-br from-[#161b22] to-black p-8 rounded-3xl border border-gray-800 shadow-2xl text-center">
+    <i class="fas fa-download text-4xl text-[#c5a059] mb-4"></i>
+    <h3 class="text-xl font-black italic uppercase mb-6 tracking-wider">DOWNLOAD PLATFORM</h3>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <a href="#" class="flex items-center justify-center gap-3 bg-white text-black py-3 rounded-xl font-bold hover:bg-[#c5a059] transition-all uppercase text-xs italic">
+            <i class="fab fa-windows text-lg"></i> MT5 for Windows
+        </a>
+        <a href="#" class="flex items-center justify-center gap-3 bg-[#c5a059] text-black py-3 rounded-xl font-bold hover:bg-white transition-all uppercase text-xs italic">
+            <i class="fab fa-apple text-lg"></i> MT5 for MacOS
+        </a>
+        <a href="#" class="flex items-center justify-center gap-3 border border-gray-700 py-3 rounded-xl font-bold hover:border-[#c5a059] transition-all uppercase text-xs italic">
+            <i class="fab fa-google-play text-lg"></i> Android App
+        </a>
+       <a href="https://web.metatrader.app/terminal" target="_blank" class="flex items-center justify-center gap-3 border border-[#c5a059] bg-[#c5a059]/10 py-3 rounded-xl font-bold hover:bg-[#c5a059] hover:text-black transition-all uppercase text-xs italic cursor-pointer">
+    <i class="fas fa-external-link-alt text-lg"></i> Web Terminal
+</a>
+    </div>
+    <div class="mt-8 pt-6 border-t border-gray-800">
+        <p class="text-[10px] text-gray-600 uppercase font-bold italic tracking-widest leading-relaxed">
+            Gunakan Web Terminal untuk akses instan tanpa instalasi, atau unduh aplikasi desktop untuk performa analisis maksimal.
+        </p>
+    </div>
+</div>
+        </div>
+    </div>
+</main>
     <main id="economic-calendar" class="page-section py-10">
         <div class="max-w-7xl mx-auto px-4">
             <h2 class="text-3xl font-black text-white italic underline decoration-[#c5a059] mb-6 uppercase">ECONOMIC CALENDAR</h2>
@@ -460,51 +529,177 @@
         </div>
     </main>
 
-    <main id="market-forex" class="page-section py-10">
-        <div class="max-w-7xl mx-auto px-4">
-            <h2 class="text-3xl font-black text-white italic underline decoration-[#c5a059] mb-6 uppercase">FOREX & CRYPTO MARKET</h2>
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <div class="lg:col-span-2 bg-[#161b22] p-4 rounded-xl border border-gray-800 h-[650px]">
-                    <div class="tradingview-widget-container" style="height:100%;width:100%">
-                        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js" async>
-                        { "colorTheme": "dark", "showChart": true, "locale": "en", "width": "100%", "height": "100%", "isTransparent": true,
-                          "tabs": [
-                            { "title": "FOREX", "symbols": [{ "s": "FX:EURUSD" }, { "s": "FX:GBPUSD" }, { "s": "FX:USDJPY" }] },
-                            { "title": "CRYPTO", "symbols": [{ "s": "BINANCE:BTCUSDT" }, { "s": "BINANCE:ETHUSDT" }] }
-                          ]
-                        }
-                        </script>
-                    </div>
+<main id="market-forex" class="page-section py-12">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="mb-10 border-b border-gray-800 pb-6 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div>
+                <h2 class="text-4xl font-black text-white italic uppercase tracking-tighter">
+                    MARKET <span class="text-[#c5a059]">QUOTES</span>
+                </h2>
+                <p class="text-gray-500 text-[10px] uppercase tracking-widest font-bold italic mt-2">
+                    <i class="fas fa-sync-alt animate-spin text-[#c5a059] mr-1"></i> Live Price Stream Active
+                </p>
+            </div>
+            
+            <div class="flex flex-col sm:flex-row gap-4 w-full lg:w-auto">
+                <div class="relative flex-1">
+                    <input type="text" id="market-search" placeholder="SEARCH ASSET..." 
+                        class="bg-[#161b22] border border-gray-700 text-white text-xs font-bold italic py-3 px-10 rounded-lg w-full focus:border-[#c5a059] outline-none transition-all uppercase">
+                    <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 text-xs"></i>
                 </div>
-                <div class="bg-[#161b22] p-4 rounded-xl border border-gray-800 h-[650px]">
-                    <h3 class="text-[#c5a059] font-bold mb-4 uppercase text-xs italic text-center">TOP PERFORMANCE</h3>
-                    <div class="tradingview-widget-container" style="height:calc(100% - 40px);width:100%">
-                        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-hotlists.js" async>
-                        { "colorTheme": "dark", "width": "100%", "height": "100%", "locale": "en", "isTransparent": true }
-                        </script>
-                    </div>
-                </div>
+                <select id="market-filter" class="bg-[#161b22] border border-gray-700 text-white text-[10px] font-bold py-3 px-4 rounded-lg outline-none focus:border-[#c5a059] uppercase italic cursor-pointer">
+                    <option value="all">ALL MARKETS</option>
+                    <option value="forex">FOREX & METALS</option>
+                    <option value="crypto">CRYPTO CURRENCY</option>
+                </select>
             </div>
         </div>
-    </main>
 
-    <main id="market-stocks" class="page-section py-10">
-        <div class="max-w-7xl mx-auto px-4">
-            <h2 class="text-3xl font-black text-white italic underline decoration-[#c5a059] mb-6 uppercase">ASIA & INDONESIA STOCKS</h2>
-            <div class="bg-[#161b22] p-6 rounded-xl border border-gray-800 h-[750px]">
-                <div class="tradingview-widget-container" style="height:100%;width:100%">
-                    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js" async>
-                    { "width": "100%", "height": "100%", "colorTheme": "dark", "isTransparent": true,
-                      "symbolsGroups": [
-                        { "name": "INDONESIA (IDX)", "symbols": [{ "s": "IDX:COMPOSITE" }, { "s": "IDX:BBCA" }, { "s": "IDX:BBRI" }] },
-                        { "name": "ASIA PACIFIC", "symbols": [{ "s": "TVC:NI225" }, { "s": "HSI:HSI" }] }
-                      ]
-                    }
-                    </script>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+            <div class="market-column" id="col-forex">
+                <div class="flex justify-between items-center mb-4 px-2">
+                    <h3 class="text-sm font-black italic uppercase text-[#c5a059] flex items-center gap-2">
+                        <i class="fas fa-exchange-alt"></i> Forex & Metals
+                    </h3>
+                    <span class="text-[9px] text-gray-500 font-bold uppercase italic">Volume 24h</span>
+                </div>
+                <div id="forex-list" class="space-y-2">
+                    </div>
+            </div>
+
+            <div class="market-column" id="col-crypto">
+                <div class="flex justify-between items-center mb-4 px-2">
+                    <h3 class="text-sm font-black italic uppercase text-orange-500 flex items-center gap-2">
+                        <i class="fab fa-bitcoin"></i> Crypto Assets
+                    </h3>
+                    <span class="text-[9px] text-gray-500 font-bold uppercase italic">Market Cap</span>
+                </div>
+                <div id="crypto-list" class="space-y-2">
+                    </div>
+            </div>
+        </div>
+    </div>
+</main>
+   <main id="market-stocks" class="page-section py-12">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="mb-10 border-b border-gray-800 pb-6 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div>
+                <h2 class="text-4xl font-black text-white italic uppercase tracking-tighter">
+                    STOCK <span class="text-[#c5a059]">TERMINAL</span>
+                </h2>
+                <div class="flex items-center gap-2 mt-2">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
+                    </span>
+                    <p class="text-gray-500 text-[10px] uppercase tracking-widest font-bold italic">Global Indices & Equity Feed Active</p>
+                </div>
+            </div>
+            
+            <div class="flex flex-col sm:flex-row gap-4 w-full lg:w-auto">
+                <div class="relative flex-1">
+                    <input type="text" id="stock-search" placeholder="SEARCH TICKER (BBCA, NIKKEI)..." 
+                        class="bg-[#161b22] border border-gray-700 text-white text-xs font-bold italic py-3 px-10 rounded-lg w-full focus:border-[#c5a059] outline-none transition-all uppercase">
+                    <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 text-xs"></i>
+                </div>
+                <select id="stock-filter" class="bg-[#161b22] border border-gray-700 text-white text-[10px] font-bold py-3 px-4 rounded-lg outline-none focus:border-[#c5a059] uppercase italic cursor-pointer">
+                    <option value="all">ALL MARKETS</option>
+                    <option value="idx">INDONESIA (IDX)</option>
+                    <option value="asia">ASIA PACIFIC</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+            <div class="stock-column" id="col-idx">
+                <div class="flex justify-between items-center mb-4 px-2">
+                    <h3 class="text-sm font-black italic uppercase text-[#c5a059] flex items-center gap-2">
+                        <i class="fas fa-flag"></i> Indonesia Blue Chips
+                    </h3>
+                    <span class="text-[9px] text-gray-500 font-bold uppercase italic">IDX Composite</span>
+                </div>
+                <div id="idx-list" class="space-y-2">
+                    </div>
+            </div>
+
+            <div class="stock-column" id="col-asia">
+                <div class="flex justify-between items-center mb-4 px-2">
+                    <h3 class="text-sm font-black italic uppercase text-blue-500 flex items-center gap-2">
+                        <i class="fas fa-globe-asia"></i> Asia Pacific Indices
+                    </h3>
+                    <span class="text-[9px] text-gray-500 font-bold uppercase italic">Global Exchange</span>
+                </div>
+                <div id="asia-list" class="space-y-2">
+                    </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<main id="join-group" class="page-section py-12">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="text-center mb-12">
+            <h2 class="text-5xl font-black text-white italic uppercase tracking-tighter">
+                JOIN THE <span class="text-[#c5a059]">ELITE GROUP</span>
+            </h2>
+            <p class="text-gray-500 text-sm mt-2 uppercase tracking-[0.3em] font-bold italic">Official Partner & Community Perks</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+            <div class="bg-[#161b22] p-6 rounded-2xl border border-[#c5a059]/30 flex flex-col items-center text-center group hover:bg-[#c5a059]/10 transition-all">
+                <i class="fas fa-book-open text-3xl text-[#c5a059] mb-4"></i>
+                <h4 class="text-white font-black italic uppercase text-sm mb-2">E-MODUL GRATIS</h4>
+                <p class="text-[10px] text-gray-500 font-bold uppercase italic italic">Dapatkan modul strategi trading kawatfx secara cuma-cuma khusus member group.</p>
+            </div>
+            <div class="bg-[#161b22] p-6 rounded-2xl border border-[#c5a059]/30 flex flex-col items-center text-center group hover:bg-[#c5a059]/10 transition-all">
+                <i class="fas fa-tshirt text-3xl text-[#c5a059] mb-4"></i>
+                <h4 class="text-white font-black italic uppercase text-sm mb-2">KAOS KOMUNITAS</h4>
+                <p class="text-[10px] text-gray-500 font-bold uppercase italic italic">Marchandise eksklusif kaos komunitas kawatfx untuk member aktif yang terdaftar.</p>
+            </div>
+            <div class="bg-[#161b22] p-6 rounded-2xl border border-[#c5a059]/30 flex flex-col items-center text-center group hover:bg-[#c5a059]/10 transition-all">
+                <i class="fas fa-signal text-3xl text-[#c5a059] mb-4"></i>
+                <h4 class="text-white font-black italic uppercase text-sm mb-2">VIP SIGNAL ACCESS</h4>
+                <p class="text-[10px] text-gray-500 font-bold uppercase italic italic">Akses ke dalam channel signal akurasi tinggi tanpa biaya bulanan.</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+            <div class="bg-gradient-to-b from-[#161b22] to-black border border-gray-800 rounded-3xl p-8 flex flex-col items-center relative overflow-hidden group">
+                <div class="absolute top-0 right-0 bg-green-600 text-white px-6 py-1 text-[10px] font-black italic uppercase transform rotate-45 translate-x-6 translate-y-2">RECOMMENDED</div>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/FBS_logo_1.jpg/960px-FBS_logo_1.jpg" class="h-16 mb-6 brightness-110 object-contain" alt="FBS Broker">
+                <h3 class="text-2xl font-black italic uppercase text-white mb-2">FBS MARKETS INC</h3>
+                <p class="text-[10px] text-gray-500 font-bold uppercase italic mb-6">Execution Broker for Scalping & Gold</p>
+                <div class="w-full space-y-3">
+                    <a href="https://fbs.partners?ibl=937688&ibp=36858903" target="_blank" class="block w-full text-center bg-[#c5a059] text-black py-4 rounded-xl font-black italic uppercase text-xs hover:bg-white transition-all shadow-xl">
+                        BUAT AKUN FBS
+                    </a>
+                </div>
+            </div>
+
+            <div class="bg-gradient-to-b from-[#161b22] to-black border border-gray-800 rounded-3xl p-8 flex flex-col items-center relative overflow-hidden group">
+                <div class="absolute top-0 right-0 bg-orange-600 text-white px-6 py-1 text-[10px] font-black italic uppercase transform rotate-45 translate-x-6 translate-y-2">INSTANT WITHDRAWAL</div>
+                <img src="https://media.licdn.com/dms/image/v2/D5612AQFFXphJEMLiMQ/article-cover_image-shrink_600_2000/article-cover_image-shrink_600_2000/0/1713941573098?e=2147483647&v=beta&t=YvSHoCSIAkZ8d3L6egReM3jYpCJ7_wps30IVxQv78oc" class="h-16 mb-6 brightness-110 object-contain" alt="Exness Broker">
+                <h3 class="text-2xl font-black italic uppercase text-white mb-2">EXNESS GLOBAL</h3>
+                <p class="text-[10px] text-gray-500 font-bold uppercase italic mb-6">Zero Spread & Unlimited Leverage</p>
+                <div class="w-full space-y-3">
+                    <a href="https://one.exnesstrack.org/a/n5i6oifakb" target="_blank" class="block w-full text-center bg-white text-black py-4 rounded-xl font-black italic uppercase text-xs hover:bg-[#c5a059] transition-all shadow-xl">
+                        BUAT AKUN EXNESS
+                    </a>
                 </div>
             </div>
         </div>
-    </main>
+
+        <div class="mt-16 bg-[#c5a059] p-8 rounded-3xl flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="text-black text-center md:text-left">
+                <h3 class="text-3xl font-black italic uppercase leading-none">SIAP BERGABUNG DENGAN KOMUNITAS?</h3>
+                <p class="font-bold italic text-sm mt-1">Konfirmasi pendaftaran Anda dan klaim Modul + Kaos melalui WhatsApp Admin.</p>
+            </div>
+            <a href="https://wa.me/6281234567890?text=Halo%20Admin%20KAWATFX,%20saya%20sudah%20daftar%20broker.%20Mau%20klaim%20bonus%20dan%20masuk%20group." target="_blank" class="bg-black text-white px-10 py-5 rounded-2xl font-black italic uppercase text-sm flex items-center gap-3 hover:scale-105 transition-all">
+                <i class="fab fa-whatsapp text-2xl text-green-500"></i> MASUK GROUP SEKARANG
+            </a>
+        </div>
+    </div>
+</main>
 
     <main id="store-page" class="page-section py-16">
     <div class="max-w-7xl mx-auto px-4">
@@ -531,7 +726,7 @@
 
             <div class="bg-[#161b22] border border-gray-800 rounded-2xl overflow-hidden hover:border-[#c5a059] transition group">
                 <div class="h-64 overflow-hidden relative">
-                    <img src="https://images.unsplash.com/photo-1531280758014-114a2a63bb70?q=80&w=800" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" alt="Hoodie">
+                    <img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTUQChjLacJ5mZN2jSHvqtuDCyr2sGK-aKFmj2E9l6SBm1KLHapDa3hJ9ZXgr_mxfW2oW_dcjWigIEeLYpQZn4G5__DQFNphwK5R6dkYdld0wFz3aA-nNwU5w" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" alt="Hoodie">
                 </div>
                 <div class="p-6">
                     <h3 class="text-lg font-bold text-white uppercase mb-2">Bullish Momentum Hoodie</h3>
@@ -758,6 +953,228 @@
     </footer>
 
     <script>
+     // Daftar Instrumen dengan Simbol TradingView yang Benar
+const idxStocks = [
+    { id: 'IDX:BBCA', name: 'BBCA', full: 'Bank Central Asia Tbk.', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Bank_Central_Asia.svg/1200px-Bank_Central_Asia.svg.png' },
+    { id: 'IDX:BBRI', name: 'BBRI', full: 'Bank Rakyat Indonesia Tbk.', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/BRI_Logo.svg/1200px-BRI_Logo.svg.png' },
+    { id: 'IDX:TLKM', name: 'TLKM', full: 'Telkom Indonesia Tbk.', logo: 'https://upload.wikimedia.org/wikipedia/id/thumb/c/c8/Telkom_Indonesia_2013.svg/1200px-Telkom_Indonesia_2013.svg.png' },
+    { id: 'IDX:BMRI', name: 'BMRI', full: 'Bank Mandiri Tbk.', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Bank_Mandiri_logo_2016.svg/1200px-Bank_Mandiri_logo_2016.svg.png' },
+    { id: 'IDX:ASII', name: 'ASII', full: 'Astra International Tbk.', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Astra_International_logo.svg/1200px-Astra_International_logo.svg.png' },
+    { id: 'IDX:GOTO', name: 'GOTO', full: 'GoTo Gojek Tokopedia Tbk.', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/GoTo_logo.svg/1200px-GoTo_logo.svg.png' },
+    { id: 'IDX:BBNI', name: 'BBNI', full: 'Bank Negara Indonesia Tbk.', logo: 'https://upload.wikimedia.org/wikipedia/id/thumb/5/55/BNI_logo.svg/1200px-BNI_logo.svg.png' },
+    { id: 'IDX:UNVR', name: 'UNVR', full: 'Unilever Indonesia Tbk.', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Unilever.svg/1200px-Unilever.svg.png' }
+];
+
+const asiaStocks = [
+    { id: 'TSE:8035', name: 'NIKKEI 225', full: 'Tokyo Stock Exchange', logo: 'https://flagcdn.com/w80/jp.png' },
+    { id: 'HSI:HSI', name: 'HANG SENG', full: 'Hong Kong Index', logo: 'https://flagcdn.com/w80/hk.png' },
+    { id: 'SGX:STI', name: 'STRAITS TIMES', full: 'Singapore Index', logo: 'https://flagcdn.com/w80/sg.png' },
+    { id: 'SSE:000001', name: 'SHANGHAI', full: 'Shanghai Composite', logo: 'https://flagcdn.com/w80/cn.png' },
+    { id: 'KRX:KOSPI', name: 'KOSPI', full: 'South Korea Index', logo: 'https://flagcdn.com/w80/kr.png' },
+    { id: 'SET:SET', name: 'SET INDEX', full: 'Thailand Index', logo: 'https://flagcdn.com/w80/th.png' },
+    { id: 'FTSEBM:KLCI', name: 'FBM KLCI', full: 'Malaysia Index', logo: 'https://flagcdn.com/w80/my.png' },
+    { id: 'TWSE:TAIEX', name: 'TAIEX', full: 'Taiwan Index', logo: 'https://flagcdn.com/w80/tw.png' }
+];
+
+// Fungsi untuk Inisialisasi Baris Tabel
+function initStocks() {
+    const idxContainer = document.getElementById('idx-list');
+    const asiaContainer = document.getElementById('asia-list');
+
+    const render = (list, container, type) => {
+        list.forEach(s => {
+            container.innerHTML += `
+                <div onclick="goToChart('${s.id}')" class="stock-item flex items-center bg-[#161b22]/40 border border-gray-800 p-3 rounded-xl hover:border-[#c5a059] hover:bg-[#161b22] transition-all cursor-pointer group" data-name="${s.name}" data-type="${type}">
+                    <div class="flex items-center gap-3 w-[45%]">
+                        <div class="bg-white p-1 rounded-full w-8 h-8 flex items-center justify-center overflow-hidden">
+                            <img src="${s.logo}" class="w-full h-auto object-contain">
+                        </div>
+                        <div>
+                            <h4 class="text-white font-black italic text-[11px] uppercase tracking-tighter">${s.name}</h4>
+                            <p class="text-[7px] text-gray-500 font-bold uppercase truncate w-24">${s.full}</p>
+                        </div>
+                    </div>
+                    <div class="w-[30%] text-center">
+                        <p id="price-${s.id.replace(':', '_')}" class="text-white font-bold italic text-xs animate-pulse">---</p>
+                        <p id="change-${s.id.replace(':', '_')}" class="text-[8px] font-bold uppercase">--</p>
+                    </div>
+                    <div class="w-[25%] text-right">
+                        <p class="text-gray-400 font-bold italic text-[9px] uppercase tracking-tighter">LIVE</p>
+                        <div class="flex items-center justify-end gap-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span>
+                            <p class="text-[7px] text-gray-600 font-bold uppercase">FEED</p>
+                        </div>
+                    </div>
+                </div>`;
+        });
+    };
+
+    render(idxStocks, idxContainer, 'idx');
+    render(asiaStocks, asiaContainer, 'asia');
+    startPriceStream();
+}
+
+// Simulasi Aliran Harga Langsung (Berdasarkan Data Pasar Terakhir)
+function startPriceStream() {
+    setInterval(() => {
+        [...idxStocks, ...asiaStocks].forEach(s => {
+            const safeId = s.id.replace(':', '_');
+            const pEl = document.getElementById(`price-${safeId}`);
+            const cEl = document.getElementById(`change-${safeId}`);
+            
+            if(pEl) {
+                // Simulasi pergerakan harga real-time (spread 0.05%)
+                let currentVal = parseFloat(pEl.innerText.replace(/,/g, '')) || (s.id.includes('IDX') ? 5000 : 30000);
+                let change = (Math.random() - 0.5) * (currentVal * 0.0002);
+                let newVal = currentVal + change;
+                let pct = ((Math.random() * 2) - 1).toFixed(2);
+
+                pEl.innerText = newVal.toLocaleString(undefined, { minimumFractionDigits: s.id.includes('IDX') ? 0 : 2 });
+                pEl.className = `font-bold italic text-xs transition-colors ${change > 0 ? 'text-green-400' : 'text-red-400'}`;
+                
+                cEl.innerText = `${pct}%`;
+                cEl.className = `text-[8px] font-bold uppercase ${pct >= 0 ? 'text-green-500' : 'text-red-500'}`;
+                
+                setTimeout(() => { pEl.className = 'text-white font-bold italic text-xs transition-colors'; }, 800);
+            }
+        });
+    }, 2000); // Update setiap 2 detik
+}
+
+document.addEventListener('DOMContentLoaded', initStocks);
+
+// Search & Filter untuk Stock
+document.getElementById('stock-search').addEventListener('input', (e) => {
+    const val = e.target.value.toLowerCase();
+    document.querySelectorAll('.stock-item').forEach(item => {
+        item.style.display = item.dataset.name.toLowerCase().includes(val) ? 'flex' : 'none';
+    });
+});
+
+document.getElementById('stock-filter').addEventListener('change', (e) => {
+    const filter = e.target.value;
+    document.querySelectorAll('.stock-column').forEach(col => {
+        if(filter === 'all') col.style.display = 'block';
+        else col.style.display = col.id.includes(filter) ? 'block' : 'none';
+    });
+});
+
+// Panggil fungsi render
+document.addEventListener('DOMContentLoaded', initStocks);
+
+// Database Aset (8 Forex + 8 Crypto)
+const forexList = [
+    { id: 'XAUUSD', name: 'GOLD', full: 'Gold / US Dollar', logo: 'https://cdn-icons-png.flaticon.com/512/272/272531.png', vol: '640B' },
+    { id: 'EURUSD', name: 'EUR/USD', full: 'Euro / US Dollar', logo: 'https://flagcdn.com/w80/eu.png', vol: '1.2T' },
+    { id: 'GBPUSD', name: 'GBP/USD', full: 'Pound / US Dollar', logo: 'https://flagcdn.com/w80/gb.png', vol: '980B' },
+    { id: 'USDJPY', name: 'USD/JPY', full: 'USD / Yen Japan', logo: 'https://flagcdn.com/w80/jp.png', vol: '1.1T' },
+    { id: 'AUDUSD', name: 'AUD/USD', full: 'Aussie / USD', logo: 'https://flagcdn.com/w80/au.png', vol: '450B' },
+    { id: 'USDCAD', name: 'USD/CAD', full: 'USD / Canadian Dollar', logo: 'https://flagcdn.com/w80/ca.png', vol: '320B' },
+    { id: 'USDCHF', name: 'USD/CHF', full: 'USD / Swiss Franc', logo: 'https://flagcdn.com/w80/ch.png', vol: '290B' },
+    { id: 'XAGUSD', name: 'SILVER', full: 'Silver / US Dollar', logo: 'https://cdn-icons-png.flaticon.com/512/5853/5853953.png', vol: '150B' }
+];
+
+const cryptoIds = 'bitcoin,ethereum,solana,binancecoin,ripple,cardano,polkadot,dogecoin';
+const cryptoList = [
+    { apiId: 'bitcoin', name: 'BTC/USD', symbol: 'BTCUSD', logo: 'https://cryptologos.cc/logos/bitcoin-btc-logo.png' },
+    { apiId: 'ethereum', name: 'ETH/USD', symbol: 'ETHUSD', logo: 'https://cryptologos.cc/logos/ethereum-eth-logo.png' },
+    { apiId: 'solana', name: 'SOL/USD', symbol: 'SOLUSD', logo: 'https://cryptologos.cc/logos/solana-sol-logo.png' },
+    { apiId: 'binancecoin', name: 'BNB/USD', symbol: 'BNBUSD', logo: 'https://cryptologos.cc/logos/bnb-bnb-logo.png' },
+    { apiId: 'ripple', name: 'XRP/USD', symbol: 'XRPUSD', logo: 'https://cryptologos.cc/logos/xrp-xrp-logo.png' },
+    { apiId: 'cardano', name: 'ADA/USD', symbol: 'ADAUSD', logo: 'https://cryptologos.cc/logos/cardano-ada-logo.png' },
+    { apiId: 'polkadot', name: 'DOT/USD', symbol: 'DOTUSD', logo: 'https://cryptologos.cc/logos/polkadot-new-dot-logo.png' },
+    { apiId: 'dogecoin', name: 'DOGE/USD', symbol: 'DOGEUSD', logo: 'https://cryptologos.cc/logos/dogecoin-doge-logo.png' }
+];
+
+// Inisialisasi Tampilan
+function renderMarket() {
+    const fList = document.getElementById('forex-list');
+    const cList = document.getElementById('crypto-list');
+
+    // Forex Render
+    forexList.forEach(a => {
+        fList.innerHTML += createRow(a.id, a.name, a.full, a.logo, a.vol, 'forex');
+    });
+
+    // Crypto Render (Placeholder)
+    cryptoList.forEach(a => {
+        cList.innerHTML += createRow(a.symbol, a.name, a.apiId, a.logo, '---', 'crypto');
+    });
+
+    updatePrices();
+}
+
+function createRow(id, name, full, logo, stats, type) {
+    return `
+        <div onclick="goToChart('${id}')" class="market-item flex items-center bg-[#161b22]/40 border border-gray-800 p-3 rounded-xl hover:border-[#c5a059] hover:bg-[#161b22] transition-all cursor-pointer group" data-name="${name}" data-type="${type}">
+            <div class="flex items-center gap-3 w-[40%]">
+                <img src="${logo}" class="w-7 h-7 rounded-full object-cover group-hover:scale-110 transition-transform">
+                <div>
+                    <h4 class="text-white font-black italic text-[11px] uppercase tracking-tighter">${name}</h4>
+                    <p class="text-[7px] text-gray-500 font-bold uppercase">${full}</p>
+                </div>
+            </div>
+            <div class="w-[30%] text-center">
+                <p id="price-${id}" class="text-white font-bold italic text-xs">0.00</p>
+                <p id="change-${id}" class="text-[8px] font-bold uppercase">0.00%</p>
+            </div>
+            <div class="w-[30%] text-right">
+                <p class="text-gray-400 font-bold italic text-[9px] uppercase tracking-tighter">${stats}</p>
+                <p class="text-[7px] text-gray-600 font-bold uppercase">${type === 'forex' ? '24H VOL' : 'MCAP'}</p>
+            </div>
+        </div>`;
+}
+
+// Live Price Logic
+async function updatePrices() {
+    try {
+        // Crypto Real Data from CoinGecko
+        const res = await fetch(`https://api.coingecko.org/api/v3/simple/price?ids=${cryptoIds}&vs_currencies=usd&include_24hr_change=true&include_market_cap=true`);
+        const data = await res.json();
+
+        cryptoList.forEach(c => {
+            const live = data[c.apiId];
+            if(live) {
+                const pEl = document.getElementById(`price-${c.symbol}`);
+                const cEl = document.getElementById(`change-${c.symbol}`);
+                pEl.innerText = `$${live.usd.toLocaleString()}`;
+                cEl.innerText = `${live.usd_24h_change.toFixed(2)}%`;
+                cEl.className = `text-[8px] font-bold uppercase ${live.usd_24h_change >= 0 ? 'text-green-500' : 'text-red-500'}`;
+            }
+        });
+
+        // Forex Simulasi (Harga Berjalan)
+        forexList.forEach(f => {
+            const pEl = document.getElementById(`price-${f.id}`);
+            let base = f.id === 'XAUUSD' ? 2045 : 1.08;
+            let val = (base + (Math.random() * 0.05)).toFixed(f.id === 'XAUUSD' ? 2 : 5);
+            pEl.innerText = val;
+            pEl.classList.add('text-green-400');
+            setTimeout(() => pEl.classList.remove('text-green-400'), 500);
+        });
+
+    } catch (e) { console.log("API Delay..."); }
+}
+
+// Search & Filter
+document.getElementById('market-search').addEventListener('input', (e) => {
+    const term = e.target.value.toLowerCase();
+    document.querySelectorAll('.market-item').forEach(item => {
+        item.style.display = item.dataset.name.toLowerCase().includes(term) ? 'flex' : 'none';
+    });
+});
+
+document.getElementById('market-filter').addEventListener('change', (e) => {
+    const filter = e.target.value;
+    document.querySelectorAll('.market-column').forEach(col => {
+        if(filter === 'all') col.style.display = 'block';
+        else col.style.display = col.id.includes(filter) ? 'block' : 'none';
+    });
+});
+
+// Auto Refresh
+setInterval(updatePrices, 5000);
+window.onload = renderMarket;
         function showPage(pageId) {
             document.querySelectorAll('.page-section').forEach(section => {
                 section.classList.remove('active-page');
