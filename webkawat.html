@@ -953,6 +953,62 @@
     </footer>
 
     <script>
+        // chatboot 
+        function toggleChat() {
+    const window = document.getElementById('chat-window');
+    window.classList.toggle('hidden');
+}
+
+function sendMessage() {
+    const input = document.getElementById('chat-input');
+    if (input.value.trim() !== "") {
+        appendMessage(input.value, 'user');
+        const userText = input.value;
+        input.value = "";
+        
+        // Simulasi Bot Berpikir
+        setTimeout(() => {
+            generateResponse(userText);
+        }, 800);
+    }
+}
+
+function appendMessage(text, sender) {
+    const container = document.getElementById('chat-messages');
+    const msg = document.createElement('div');
+    
+    if (sender === 'user') {
+        msg.className = "bg-[#c5a059] text-black p-3 rounded-2xl rounded-tr-none max-w-[85%] self-end font-bold italic text-[11px]";
+    } else {
+        msg.className = "bg-gray-800/50 text-gray-300 p-3 rounded-2xl rounded-tl-none max-w-[85%] border border-gray-700 italic text-[11px] leading-relaxed";
+    }
+    
+    msg.innerHTML = text;
+    container.appendChild(msg);
+    container.scrollTop = container.scrollHeight;
+}
+
+function botReply(topic) {
+    appendMessage(topic, 'user');
+    setTimeout(() => generateResponse(topic), 800);
+}
+
+function generateResponse(text) {
+    const input = text.toLowerCase();
+    let response = "";
+
+    if (input.includes('join') || input.includes('cara')) {
+        response = "Sangat mudah! Pilih salah satu broker (**FBS** atau **EXNESS**), daftar melalui link yang tersedia, lalu klik tombol **MASUK GROUP** untuk konfirmasi ke WhatsApp Admin.";
+    } else if (input.includes('kaos') || input.includes('modul') || input.includes('bonus')) {
+        response = "Member aktif yang mendaftar via link IB KAWATFX berhak mendapatkan **Modul Strategi** dan **Kaos Komunitas** secara GRATIS setelah verifikasi akun oleh Admin.";
+    } else if (input.includes('broker') || input.includes('fbs') || input.includes('exness')) {
+        response = "Kami merekomendasikan **FBS** untuk eksekusi cepat dan **EXNESS** untuk spread rendah. Keduanya adalah partner resmi KAWATFX.";
+    } else {
+        response = "Maaf, saya tidak mengerti. Bisa hubungi langsung Admin melalui tombol WhatsApp di bawah halaman untuk respon lebih detail!";
+    }
+
+    appendMessage(response, 'bot');
+}
      // Daftar Instrumen dengan Simbol TradingView yang Benar
 const idxStocks = [
     { id: 'IDX:BBCA', name: 'BBCA', full: 'Bank Central Asia Tbk.', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Bank_Central_Asia.svg/1200px-Bank_Central_Asia.svg.png' },
@@ -1226,5 +1282,53 @@ window.onclick = function(event) {
             }
         }, 5000);
     </script>
+    <div id="chatbot-container" class="fixed bottom-6 right-6 z-[9999] font-['Inter',sans-serif]">
+    <button onclick="toggleChat()" id="chat-button" class="bg-[#c5a059] w-14 h-14 rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition-all duration-300 group">
+        <i class="fas fa-robot text-black text-2xl group-hover:rotate-12"></i>
+        <span class="absolute -top-2 -right-1 bg-red-500 text-white text-[10px] px-1.5 py-0.5 rounded-full font-bold animate-bounce">1</span>
+    </button>
+
+    <div id="chat-window" class="hidden absolute bottom-20 right-0 w-[350px] bg-[#0a0e14]/95 backdrop-blur-xl border border-gray-800 rounded-3xl shadow-2xl overflow-hidden flex flex-col transition-all duration-500">
+        <div class="bg-[#c5a059] p-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 bg-black rounded-full flex items-center justify-center">
+                    <i class="fas fa-robot text-[#c5a059] text-xs"></i>
+                </div>
+                <div>
+                    <h4 class="text-black font-black italic text-xs uppercase leading-none">KAWATFX ASSISTANT</h4>
+                    <p class="text-black/60 text-[8px] font-bold uppercase italic">Online | Ready to Help</p>
+                </div>
+            </div>
+            <button onclick="toggleChat()" class="text-black/50 hover:text-black"><i class="fas fa-times"></i></button>
+        </div>
+
+        <div id="chat-messages" class="h-80 overflow-y-auto p-4 space-y-4 flex flex-col custom-scrollbar">
+            <div class="bg-gray-800/50 p-3 rounded-2xl rounded-tl-none max-w-[85%] border border-gray-700">
+                <p class="text-gray-300 text-[11px] leading-relaxed italic">
+                    Halo Trader! Saya **KAWATFX AI**. Ada yang bisa saya bantu terkait pendaftaran broker atau klaim bonus kaos & modul?
+                </p>
+            </div>
+        </div>
+
+        <div class="p-3 border-t border-gray-800 flex flex-wrap gap-2">
+            <button onclick="botReply('Cara Join Group?')" class="text-[9px] bg-gray-800 text-gray-400 px-3 py-1.5 rounded-full hover:bg-[#c5a059] hover:text-black transition-all font-bold uppercase italic">Cara Join?</button>
+            <button onclick="botReply('Klaim Kaos & Modul')" class="text-[9px] bg-gray-800 text-gray-400 px-3 py-1.5 rounded-full hover:bg-[#c5a059] hover:text-black transition-all font-bold uppercase italic">Bonus Kaos</button>
+            <button onclick="botReply('Rekomendasi Broker')" class="text-[9px] bg-gray-800 text-gray-400 px-3 py-1.5 rounded-full hover:bg-[#c5a059] hover:text-black transition-all font-bold uppercase italic">Broker Terbaik</button>
+        </div>
+
+        <div class="p-4 bg-black/50 flex gap-2">
+            <input type="text" id="chat-input" placeholder="Type a message..." class="flex-1 bg-gray-900 border border-gray-800 rounded-xl px-4 py-2 text-xs text-white outline-none focus:border-[#c5a059]">
+            <button onclick="sendMessage()" class="bg-[#c5a059] text-black w-10 h-10 rounded-xl flex items-center justify-center hover:bg-white transition-all">
+                <i class="fas fa-paper-plane text-xs"></i>
+            </button>
+        </div>
+    </div>
+</div>
+
+<style>
+    .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+</style>
 </body>
 </html>
